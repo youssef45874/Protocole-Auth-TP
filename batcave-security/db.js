@@ -9,4 +9,13 @@ db.exec(`
     )
 `);
 
+db.exec(`
+    CREATE TABLE IF NOT EXISTS reports (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER,
+        content TEXT,
+        FOREIGN KEY (user_id) REFERENCES users(id)
+    )
+`);
+
 module.exports = db;
