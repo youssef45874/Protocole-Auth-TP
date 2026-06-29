@@ -127,6 +127,13 @@ app.post('/api/reports', authMiddleware, (req, res) => {
     });
 });
 
+app.get('/logout', (req, res) => {
+    res.setHeader('WWW-Authenticate', 'Basic realm="Batcave"');
+    res.status(401).json({
+        message: 'Deconnecte'
+    });
+});
+
 app.listen(3000, () => {
     console.log('Serveur demarre sur http://localhost:3000');
 });
